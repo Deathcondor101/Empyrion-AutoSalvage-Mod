@@ -1,7 +1,7 @@
 # Empyrion-AutoSalvage-Mod
 Mod for Empyrion that adds Autosalvaging ability to dedicated servers. Using stock items. Currently Reforged Eden2 tested only.
 
-Description: Automated Salvager for Reforger Eden 2 - Dedicated Server
+Description: Automated Salvager for Reforged Eden 2 - Dedicated Server
 Author: Deathcondor
 Version: 0.1
 # Website: https://...
