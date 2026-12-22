@@ -1,10 +1,40 @@
-# Empyrion-AutoSalvage-Mod
-Mod for Empyrion that adds Autosalvaging ability to dedicated servers. Using stock items. Currently Reforged Eden2 tested only.
+# Automated Salvage Drones (Empyrion - Galactic Survival)
+
+An automated drone-swarm salvage mod for **Empyrion - Galactic Survival** (compatible with **Vanilla** and **Reforged Eden 2**). Build a dedicated salvage vessel, scan nearby cored wrecks from your bridge LCD console, and deploy a squadron of scraper drones to dismantle structures block-by-block into your cargo container.
+Using stock items. Currently Reforged Eden2 tested only.
+---
 
 Description: Automated Salvager for Reforged Eden 2 - Dedicated Server
 Author: Deathcondor
 Version: 0.1
-# Website: https://...
+## Features
+
+* **Live Bridge LCD Console:** Real-time status, wreck block/device breakdown, estimated component yields, scrolling loot manifest, and live dismantling progress bar.
+* **Animated Drone Squadron:** Spawns physical scraper drones from your ship that fly out to the wreck, dismantle blocks outside-in, and return to bay upon completion.
+* **Mk1 – Mk4 Hardware Progression:** Upgrade your salvage rig by installing and naming higher-tier ship devices to boost material efficiency, drone count, scan range, speed, and intact device recovery.
+* **Dynamic Recipe & Loot Recovery:** Automatically parses active `BlocksConfig.ecf` and `Templates.ecf` (including scenario overrides like Reforged Eden 2) to recover authentic block ingredients, fuel, oxygen, pentaxid, container loot, and intact devices.
+* **Safe Ownership & Core Verification:** Only targets unpowered, player/faction-owned wrecks fitted with a valid Salvage Core (`CoreSalvage`, `Eden_CoreSalvage`, `CoreNoCPU`), and returns the core when finished.
+
+---
+
+## Installation
+
+### Dedicated Server / Local Co-op (Vanilla & Reforged Eden 2)
+1. Download the latest `SalvageMod_v0.1.zip` from the **Releases** tab.
+2. Extract the `SalvageMod` folder into your server's `Content\Mods\` directory:
+   ```text
+   Empyrion - Dedicated Server\Content\Mods\SalvageMod\
+   ├── SalvageModDedi.dll
+   ├── SalvageModDedi_Info.yaml
+   └── SalvageConfig.yaml
+   ```
+3. Ensure the Mod API is enabled in your `dedicated.yaml` / `dedicated_EAH.yaml` and restart the server.
+
+### Singleplayer / Scenario Install (untested)
+Copy the `SalvageMod` folder into:
+```text
+Empyrion - Galactic Survival\Content\Mods\SalvageMod\
+---
 
 # =================================================================================================
 # Note: Mod AUTOMATED SALVAGE - CONFIGURATION
@@ -29,6 +59,21 @@ Version: 0.1
 #   Mk4 (Capital):    + Drone Bay/Launchpad named 'SalvageDroneBay' + CPU Extender (Advanced) named 'SalvageCpuMk4'
 # ==============================================================================
 
+## How to Salvage a Wreck
+
+1. **Core the Wreck:** Power down the target wreck and place a **Salvage Core** (`CoreSalvage`, `Eden_CoreSalvage`, or `CoreNoCPU`) on it so it belongs to you or your faction.
+2. **Approach:** Fly your salvage vessel within scan range (`500m` at Mk1 up to `1000m` at Mk4).
+3. **Scan:** Flip the **`SalvageControl`** lever once to lock onto the nearest valid wreck and preview estimated yields on **`SalvageMonitor`**.
+4. **Deploy Drones:** Flip **`SalvageControl`** a second time within 60 seconds to launch your drone squadron.
+5. **Cancel / Recall:** Flip **`SalvageControl`** at any time during salvage to immediately abort and recall all drones.
+
+---
+
+## Configuration (`SalvageConfig.yaml`)
+
+Server admins can customize yields, drone behavior, and tier stats in `SalvageConfig.yaml`:
+
+```yaml
 Salvage:
   Efficiency: 0.50
   SalvageSpeedMultiplier: 4.0
