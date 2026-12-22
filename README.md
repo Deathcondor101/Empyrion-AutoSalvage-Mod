@@ -32,7 +32,7 @@ Version: 0.1
 
 ### Singleplayer / Scenario Install (untested)
 Copy the `SalvageMod` folder into:
-```text
+
 Empyrion - Galactic Survival\Content\Mods\SalvageMod\
 ---
 
