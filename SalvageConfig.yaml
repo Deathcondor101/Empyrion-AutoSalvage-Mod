@@ -1,8 +1,8 @@
 Name: Salvage Mod Configuration
 Description: Automated Salvager for Reforger Eden 2 - Dedicated Server
 Author: Deathcondor
-Version: 0.1
-# Website: https://...
+Version: 0.2
+# Website: https://github.com/Deathcondor101/Empyrion-AutoSalvage-Mod
 
 # =================================================================================================
 # Note: Mod AUTOMATED SALVAGE - CONFIGURATION
@@ -19,6 +19,8 @@ Version: 0.1
 #        on the Signal Logic tab 2x AND and then click 'Add circuit' button.
 #
 #* Every flip automatically resets `SalvageControl` back to OFF and advances the state cleanly (`Scan` → `Start` → `Cancel`), while the `ScanTimeoutSeconds` (`60s`) countdown ticks down live right on the LCD!
+#* WARNING: I don't recommend setting SalvageSpeedMultiplier greater than 5 as may cause game crashes, dependant on your server setup.
+#* All o2/pentaxid/fuel and container loot will be salvaged at the appropriate efficiencies. Tanks will be emptied at salvage start (returning equivalent o2 bottles/fuel cells/pentaxid), containers are emptied as the drones progress.
 #
 # UPGRADE TIERS (Cumulative - each tier requires the previous tier's hardware):
 #   Mk1 (Basic):       SalvageContainer + SalvageMonitor + SalvageControl
@@ -29,23 +31,19 @@ Version: 0.1
 
 Salvage:
   Efficiency: 0.50
-  SalvageSpeedMultiplier: 4.0
-  MinimumDurationSeconds: 10
   ScanTimeoutSeconds: 60
   RemoveWreckOnComplete: true
   DronePrefab: ScraperDrone_Blue
   DroneFlySpeed: 35.0
-  SalvageCoreBlocks: CoreSalvage,Eden_CoreSalvage,SalvageCore,CoreNoCPU
-  EnableSalvageBeamEffects: true
-  SalvageZapEffectName: ScraperDrone_Blue
-  SalvageEffectDurationTicks: 8
-
+  SalvageSpeedMultiplier: 1.0
+  EnableSalvageBeamEffects: false # This will almost blind you, can't currently find anything better, OFF by default until I find a work-around.
+  SalvageZapEffectName: Eden_SectorLightsTest
+  SalvageEffectDurationTicks: 12
+  SalvageCoreBlocks: CoreSalvage, Eden_CoreSalvage, SalvageCore, CoreNoCPU
+  StackSizeMultiplier: 2.0 #Manual RE2 stack size corection - Set to 1.0 for Vanilla etc
 
 Resources:
   SteelPlatesPerBlock: 2
-  MotorsPerDevice: 2
-  ElectronicsPerDevice: 3
-  ComputersPerDevice: 1
   FuelRecoveryMultiplier: 1.0
   OxygenRecoveryMultiplier: 1.0
   PentaxidRecoveryMultiplier: 1.0
@@ -65,25 +63,24 @@ Modules:
     ScanRange: 650
     WholeDeviceChance: 0.12
     DroneCount: 3
-    TurretBlocks: TurretMSDrill,TurretMSTool,TurretMSMulti,TurretMSDeconstruct,Salvage,ToolTurret
-    CpuBlocks: CPUExtenderSmall,CPUExtenderBasic,CPUExtenderT2,CPUExtenderCVT2,CPUExtenderBAT2,CPUExtender
+    TurretBlocks: TurretMSDrill, TurretMSTool, TurretMSMulti, TurretMSDeconstruct, Salvage, ToolTurret
+    CpuBlocks: CPUExtenderSmall, CPUExtenderBasic, CPUExtenderT2, CPUExtenderCVT2, CPUExtenderBAT2
   Mk3:
     Efficiency: 0.80
     SpeedMultiplier: 1.50
     ScanRange: 800
     WholeDeviceChance: 0.20
     DroneCount: 6
-    RadarBlocks: DetectorCV,DetectorBA,Radar,Sensor
-    CpuBlocks: CPUExtenderMedium,CPUExtenderImproved,CPUExtenderT3,CPUExtenderCVT3,CPUExtenderBAT3,CPUExtender
+    RadarBlocks: DetectorCV, DetectorBA, Radar, Sensor
+    CpuBlocks: CPUExtenderMedium, CPUExtenderImproved, CPUExtenderT3, CPUExtenderCVT3, CPUExtenderBAT3
   Mk4:
     Efficiency: 1.00
     SpeedMultiplier: 2.00
     ScanRange: 1000
     WholeDeviceChance: 0.30
     DroneCount: 12
-    DroneBayBlocks: DroneBay,DroneLaunchPad,Drone
-    CpuBlocks: CPUExtenderLarge,CPUExtenderAdvanced,CPUExtenderT4,CPUExtenderCVT4,CPUExtenderBAT4,AuxCore,CPUExtender
-
+    DroneBayBlocks: DroneBay, DroneLaunchPad, Drone
+    CpuBlocks: CPUExtenderLarge, CPUExtenderAdvanced, CPUExtenderT4, CPUExtenderCVT4, CPUExtenderBAT4, AuxCore, Eden_AuxCore
 
 Loot:
   RecoverContainerItems: true
